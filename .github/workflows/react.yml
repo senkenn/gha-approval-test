@@ -1,0 +1,25 @@
+name: react
+on:
+  push:
+    branches: [react-test]
+jobs:
+  issues:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMENT: "7304646904"
+        run: gh api "repos/$REPO/issues/comments/$COMMENT/reactions" -f content=eyes
+  pulls:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMENT: "7304646904"
+        run: gh api "repos/$REPO/issues/comments/$COMMENT/reactions" -f content=rocket
